@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "id": "fakegame-chain",
+  "name": "Fake game (pointer chain)",
+  "game": { "exe": ["fakegame.exe"], "build": { "module": "mono.dll", "peTimestamp": "0x5F00BA11" } },
+  "pollMs": 50,
+  "values": {
+    // [mono.dll+0x1000] -> Player ; [Player+0x18] -> Stats ; Stats+0x10 = hp
+    "hp":    { "type": "i32", "valid": [0, 100000], "address": { "module": "mono.dll", "offset": "0x1000", "chain": ["0x18", "0x10"] } },
+    "hpMax": { "type": "i32", "valid": [1, 100000], "address": { "module": "mono.dll", "offset": "0x1000", "chain": ["0x18", "0x14"] } }
+  },
+  "screen": { "title": "Fake Game", "widgets": [ { "type": "bar", "label": "HP", "current": "hp", "max": "hpMax" } ] }
+}
