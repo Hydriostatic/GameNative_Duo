@@ -3085,12 +3085,27 @@ fun XServerScreen(
                 } else {
                     null
                 }
+            // Companion pack: a per-game status screen on the second display (AYN Thor bottom
+            // screen). Only when nothing else is using that display.
+            val companionController =
+                if (!swapEnabled && externalDisplayController == null &&
+                    PrefManager.getBoolean("companion_packs_enabled", true)
+                ) {
+                    app.gamenative.companion.CompanionController.startIfPackMatches(
+                        context,
+                        container.executablePath,
+                        gameId.toLong(),
+                    )
+                } else {
+                    null
+                }
             mainRoot.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
                 override fun onViewAttachedToWindow(v: View) {}
 
                 override fun onViewDetachedFromWindow(v: View) {
                     externalDisplayController?.stop()
                     swapController?.stop()
+                    companionController?.stop()
                 }
             })
             // Don't call hideInputControls() here - let the auto-show logic below handle visibility

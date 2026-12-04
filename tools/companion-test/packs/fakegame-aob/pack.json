@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "fakegame-aob",
+  "name": "Fake game (signature)",
+  "game": { "exe": ["fakegame.exe"] },
+  "pollMs": 50,
+  "values": {
+    "hp":    { "type": "i32", "valid": [0, 100000],
+               "address": { "aob": "48 8B 05 ?? ?? ?? ?? 48 85 C0", "scope": "mono.dll", "aobOffset": 3, "ripRelative": true, "chain": ["0x18", "0x10"] } },
+    "hpMax": { "type": "i32", "valid": [1, 100000],
+               "address": { "aob": "48 8B 05 ?? ?? ?? ?? 48 85 C0", "scope": "mono.dll", "aobOffset": 3, "ripRelative": true, "chain": ["0x18", "0x14"] } }
+  },
+  "screen": { "widgets": [ { "type": "bar", "label": "HP", "current": "hp", "max": "hpMax" } ] }
+}

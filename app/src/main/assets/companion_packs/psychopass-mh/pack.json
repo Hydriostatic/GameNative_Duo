@@ -1,0 +1,72 @@
+// PSYCHO-PASS: Mandatory Happiness (Steam app 522880, Unity 5.4, PSY.exe)
+// The game has no HP. The player's Psycho-Pass stands in for it: the Crime Coefficient rises
+// with stressful choices ("damage") and falls with supplements / counselling ("healing").
+//
+// NOT CALIBRATED YET: the "address" entries below are null until they are found on the Steam
+// build (see docs/companion-packs/psychopass-mh.md). Until then the bottom screen shows the layout
+// with a "NOT CALIBRATED" badge. To calibrate without rebuilding the app, copy this file to
+//   Android/data/app.gamenative/files/companion_packs/psychopass-mh/pack.json
+// on the Thor and fill in the addresses there; that copy replaces this bundled one.
+{
+  "schema": 1,
+  "id": "psychopass-mh",
+  "name": "PSYCHO-PASS: Mandatory Happiness",
+  "version": "0.1.0",
+  "author": "Hydriostatic",
+
+  "game": {
+    "exe": ["PSY.exe"],
+    "steamAppId": 522880
+    // After calibration, pin the build so a game update can't feed the screen wrong numbers:
+    // , "build": { "peTimestamp": "0x........" }   (tools/companion-test/pe_stamp.py PSY.exe)
+  },
+
+  "pollMs": 200,
+
+  "values": {
+    "crimeCoefficient": {
+      "type": "i32",            // switch to "f32" if Cheat Engine found it as a float
+      "valid": [0, 999],        // anything else is treated as a loading-screen read and ignored
+      "address": null
+      // Example of a filled-in address (Cheat Engine pointer-scan result, Offset 0 first):
+      // "address": { "module": "mono.dll", "offset": "0x1F50AC", "chain": ["0x20", "0x48", "0x10", "0x64"] }
+    },
+    "hue": {
+      "type": "i32",
+      "valid": [0, 999],
+      "address": null
+    }
+  },
+
+  "screen": {
+    "title": "PSYCHO-PASS",
+    "subtitle": "Mandatory Happiness · Sibyl status",
+    "accent": "#3FD0E0",
+    "background": "#0E151C",
+    "widgets": [
+      {
+        "type": "bar",
+        "label": "Crime Coefficient",
+        "current": "crimeCoefficient",
+        "max": 300,
+        "lowIsGood": true,
+        "markers": [
+          { "at": 100, "label": "Paralyzer" },
+          { "at": 300, "label": "Lethal" }
+        ],
+        "bands": [
+          { "upTo": 99,  "color": "#3FD0E0", "label": "Clear" },
+          { "upTo": 299, "color": "#F2A33A", "label": "Latent criminal" },
+          { "upTo": 999, "color": "#E8433F", "label": "Lethal Eliminator" }
+        ]
+      },
+      {
+        // Shown as a raw number until we know how the game stores Hue; once the values are known
+        // this becomes a "swatch" widget with one colour band per Hue level.
+        "type": "number",
+        "label": "Hue (raw)",
+        "current": "hue"
+      }
+    ]
+  }
+}
